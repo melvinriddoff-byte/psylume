@@ -16,7 +16,7 @@ export default function AboutPage() {
     <>
       <PageIntro
         title="About Psylume"
-        lead="A psychotherapy consultation platform for adults facing everyday emotional and relational struggles, online and in person."
+        lead="Psylume is a safe space to be heard, understood, and supported as you navigate life’s emotional, personal, and relationship challenges."
       />
       <WhyWeExistSection />
       <HowWeWorkSection />

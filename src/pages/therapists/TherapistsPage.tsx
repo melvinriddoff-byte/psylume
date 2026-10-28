@@ -16,7 +16,7 @@ export default function TherapistsPage() {
     <>
       <PageIntro
         title="Find a therapist who fits"
-        lead="Read a little about each therapist, then book a session. Not sure? Book a consultation and we will match you."
+        lead="Read a little about each therapist, then book a session. Not sure? Connect with us to find right therapist."
       />
 
       <section className="section section--tight" aria-label="Therapists">
