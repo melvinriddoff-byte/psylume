@@ -45,3 +45,32 @@
   padding-block: 0.6rem;
   margin-block: -0.6rem;
 }
+
+/* Social links under the address */
+.contact__social {
+  display: flex;
+  gap: 0.75rem;
+  padding-left: calc(22px + 1rem);
+}
+
+.contact__social a {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--c01-coral);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.contact__social a:focus-visible {
+  border-color: var(--c01-coral);
+}
+
+@media (hover: hover) {
+  .contact__social a:hover {
+    background-color: color-mix(in srgb, var(--c04-peach) 60%, transparent);
+    border-color: var(--c01-coral);
+  }
+}

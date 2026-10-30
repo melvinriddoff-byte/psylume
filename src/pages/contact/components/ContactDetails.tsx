@@ -1,8 +1,15 @@
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Facebook, Instagram, Linkedin, Mail, MapPin, Phone } from "lucide-react";
 import WhatsApp from "../../../components/icons/WhatsAppIcon";
 import { site } from "../../../data/site";
 
-/** Email, phone, WhatsApp and clinic address. */
+// Links set to null in site.ts are left out.
+const socials = [
+  { label: "Instagram", url: site.instagram.url, Icon: Instagram },
+  { label: "Facebook", url: site.facebook.url, Icon: Facebook },
+  { label: "LinkedIn", url: site.linkedin.url, Icon: Linkedin },
+].filter((s): s is typeof s & { url: string } => Boolean(s.url));
+
+/** Email, phone, WhatsApp, clinic address and social links. */
 export default function ContactDetails() {
   return (
     <aside className="contact__details" aria-labelledby="details-title">
@@ -48,6 +55,16 @@ export default function ContactDetails() {
             </address>
           </div>
         </li>
+      </ul>
+
+      <ul className="contact__social" aria-label="Psylume on social media">
+        {socials.map(({ label, url, Icon }) => (
+          <li key={label}>
+            <a href={url} target="_blank" rel="noopener noreferrer" aria-label={label}>
+              <Icon aria-hidden="true" size={20} />
+            </a>
+          </li>
+        ))}
       </ul>
     </aside>
   );

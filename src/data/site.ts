@@ -23,8 +23,8 @@ export const site = {
   },
   // Social links: set the url to null to hide the link everywhere.
   instagram: { handle: "@psylume.in" as string | null, url: "https://www.instagram.com/psylume.in" as string | null }, // TODO: confirm account
-  linkedin: { url: "https://www.linkedin.com/company/psylume" as string | null }, // TODO: page returns 404 until it is created
-  facebook: { url: "https://www.facebook.com/psylume" as string | null }, // TODO: confirm the real Facebook page URL
+  linkedin: { url: "https://www.linkedin.com/company/psylume/home/" as string | null },
+  facebook: { url: "https://www.facebook.com/profile.php?id=61594634024156" as string | null },
 } as const;
 
 /** Header label, footer label and path for each page. */
