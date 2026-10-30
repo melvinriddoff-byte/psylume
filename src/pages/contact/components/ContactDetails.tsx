@@ -1,4 +1,5 @@
-import { Facebook, Instagram, Linkedin, Mail, MapPin, Phone } from "lucide-react";
+import { Facebook, Instagram, Mail, MapPin, Phone } from "lucide-react";
+import LinkedIn from "../../../components/icons/LinkedInIcon";
 import WhatsApp from "../../../components/icons/WhatsAppIcon";
 import { site } from "../../../data/site";
 
@@ -6,7 +7,7 @@ import { site } from "../../../data/site";
 const socials = [
   { label: "Instagram", url: site.instagram.url, Icon: Instagram },
   { label: "Facebook", url: site.facebook.url, Icon: Facebook },
-  { label: "LinkedIn", url: site.linkedin.url, Icon: Linkedin },
+  { label: "LinkedIn", url: site.linkedin.url, Icon: LinkedIn },
 ].filter((s): s is typeof s & { url: string } => Boolean(s.url));
 
 /** Email, phone, WhatsApp, clinic address and social links. */

@@ -74,3 +74,9 @@
     border-color: var(--c01-coral);
   }
 }
+
+/* The filled LinkedIn mark reads larger than the outline icons, so it is a touch smaller */
+.contact__social a[aria-label="LinkedIn"] svg {
+  width: 18px;
+  height: 18px;
+}
