@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { navigation } from "../../data/site";
@@ -60,14 +60,15 @@ export default function Header() {
           aria-controls="primary-nav"
           onClick={() => setOpen((v) => !v)}
         >
-          {open ? <X aria-hidden="true" size={24} /> : <Menu aria-hidden="true" size={24} />}
+          <Menu className="menu-toggle__icon menu-toggle__icon--open" aria-hidden="true" size={24} />
+          <X className="menu-toggle__icon menu-toggle__icon--close" aria-hidden="true" size={24} />
           <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
         </button>
 
         <nav id="primary-nav" className="primary-nav" data-open={open} aria-label="Main">
           <ul>
-            {navigation.map((item) => (
-              <li key={item.to}>
+            {navigation.map((item, i) => (
+              <li key={item.to} style={{ "--i": i } as CSSProperties}>
                 <NavLink
                   to={item.to}
                   end={item.to === "/"}
