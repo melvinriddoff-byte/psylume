@@ -5,18 +5,23 @@ import "./ArchPortrait.css";
 interface ArchPortraitProps {
   initials: string;
   tone: Tone;
+  /** Photo shown inside the arch in place of the initials. */
+  photo?: string;
   className?: string;
 }
 
-/**
- * Arch-shaped placeholder for a portrait. Swap the initials for an <img>
- * once real photographs are available (keep the same container for the shape).
- */
-export default function ArchPortrait({ initials, tone, className = "" }: ArchPortraitProps) {
+/** Arch-shaped portrait: the photo when there is one, otherwise initials and a star. */
+export default function ArchPortrait({ initials, tone, photo, className = "" }: ArchPortraitProps) {
   return (
     <div className={`portrait portrait--${tone} ${className}`.trim()} aria-hidden="true">
-      <span className="portrait__initials">{initials}</span>
-      <Star className="portrait__star" />
+      {photo ? (
+        <img className="portrait__photo" src={photo} alt="" width={600} height={750} loading="lazy" />
+      ) : (
+        <>
+          <span className="portrait__initials">{initials}</span>
+          <Star className="portrait__star" />
+        </>
+      )}
     </div>
   );
 }

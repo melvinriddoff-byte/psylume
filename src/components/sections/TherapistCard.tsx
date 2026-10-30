@@ -1,10 +1,14 @@
 import { useId, useState } from "react";
-import { Link } from "react-router-dom";
 import { ChevronDown, Video } from "lucide-react";
 import ArchPortrait from "../brand/ArchPortrait";
-import { concerns, type ConcernId } from "../../data/site";
+import WhatsApp from "../icons/WhatsAppIcon";
+import { concerns, site, type ConcernId } from "../../data/site";
 import type { Therapist } from "../../data/therapists";
 import "./TherapistCard.css";
+
+/** WhatsApp chat with the booking number, naming the therapist in the message. */
+const whatsappBooking = (name: string) =>
+  `${site.whatsapp.url}?text=${encodeURIComponent(`Hi Psylume, I’d like to book a consultation with ${name}.`)}`;
 
 const concernName = (id: ConcernId) => concerns.find((c) => c.id === id)?.name ?? id;
 
@@ -14,7 +18,7 @@ export default function TherapistCard({ therapist: t }: { therapist: Therapist }
 
   return (
     <li className="t-card">
-      <ArchPortrait initials={t.initials} tone={t.tone} />
+      <ArchPortrait initials={t.initials} tone={t.tone} photo={t.photo} />
       <div className="t-card__body">
         <h2 className="t-card__name">{t.name}</h2>
         {t.role ? <p className="t-card__role">{t.role}</p> : null}
@@ -51,9 +55,16 @@ export default function TherapistCard({ therapist: t }: { therapist: Therapist }
           <p className="t-card__langs">Speaks {t.languages.join(", ")}</p>
         </div>
 
-        <Link to={`/consultation?therapist=${t.id}`} className="btn btn--primary btn--small">
+        <a
+          href={whatsappBooking(t.name)}
+          className="btn btn--primary btn--small"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <WhatsApp aria-hidden="true" size={18} />
           Book with {t.name}
-        </Link>
+          <span className="sr-only"> on WhatsApp</span>
+        </a>
       </div>
     </li>
   );

@@ -1,4 +1,6 @@
 import type { ConcernId } from "./site";
+import jazbiyaPhoto from "../images/jez.webp";
+import najihPhoto from "../images/najih.webp";
 
 /**
  * PLACEHOLDER CONTENT.
@@ -13,6 +15,8 @@ export interface Therapist {
   id: string;
   name: string;
   initials: string;
+  /** Portrait photo; the initials show when there is none. */
+  photo?: string;
   /** Optional line shown under the name. */
   role?: string;
   /** One or two lines shown on the card. */
@@ -37,6 +41,7 @@ export const therapists: Therapist[] = [
     id: "jazbiya",
     name: "Jazbiya K K",
     initials: "J",
+    photo: jazbiyaPhoto,
     role: "Consultant Psychologist",
     summary:
       "Jazbiya K K is a Consultant Psychologist with an M.Sc. in Applied Psychology and training in CBT, DBT & MBSRT. With experience in clinical settings, she adopts an evidence-based and client-centered approach to understanding psychological concerns and supporting emotional well-being. She provides a safe, compassionate, and non-judgmental space where clients can explore their concerns, develop self-awareness, strengthen coping strategies, and work toward meaningful and lasting positive change.",
@@ -63,6 +68,7 @@ export const therapists: Therapist[] = [
     id: "najih",
     name: "Najih Abdul",
     initials: "N",
+    photo: najihPhoto,
     role: "Consultant Psychologist",
     summary:
       "Najih Abdul Nazer is a Counseling Psychologist trained in CBT, SFBT, EFT, ACT, and DBT. With experience across clinics, hospitals, and organizations, he provides a compassionate, client-centered, and evidence-based approach to therapy. He supports individuals dealing with anxiety, depression, stress, trauma, OCD, phobias, relationship concerns, and personal growth, helping them build resilience and emotional well-being.",
