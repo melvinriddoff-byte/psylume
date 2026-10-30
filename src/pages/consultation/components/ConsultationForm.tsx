@@ -35,6 +35,27 @@ function validate(f: FormState): Errors {
   return e;
 }
 
+/** The filled-in form as a WhatsApp chat to the booking number, ready to send. */
+function whatsappRequest(f: FormState): string {
+  const formatDate = (iso: string) => {
+    const [y, m, d] = iso.split("-");
+    return `${d}/${m}/${y}`;
+  };
+  const lines = [
+    "Hi Psylume, I’d like to book a consultation.",
+    "",
+    `Name: ${f.name.trim()}`,
+    `Phone: ${f.phone.trim()}`,
+    `Email: ${f.email.trim()}`,
+    `Therapist: ${findTherapist(f.therapist)?.name ?? "Match me with someone"}`,
+    `Help with: ${f.concern || "Not sure yet"}`,
+    `Preferred date: ${f.date ? formatDate(f.date) : "No preference"}`,
+    `Preferred time: ${f.time}`,
+  ];
+  if (f.message.trim()) lines.push(`Message: ${f.message.trim()}`);
+  return `${site.whatsapp.url}?text=${encodeURIComponent(lines.join("\n"))}`;
+}
+
 /** The booking form, its validation and the confirmation once sent. */
 export default function ConsultationForm() {
   const [params] = useSearchParams();
@@ -77,6 +98,10 @@ export default function ConsultationForm() {
       return;
     }
 
+    // Open WhatsApp with the details straight away: browsers only allow a new tab
+    // during the click itself, not after waiting for the request below.
+    window.open(whatsappRequest(form), "_blank", "noopener,noreferrer");
+
     setStatus("sending");
     setOffline(false);
     try {
@@ -108,6 +133,13 @@ export default function ConsultationForm() {
           <p>
             Thank you, {form.name.trim().split(" ")[0]}. We will write to {form.email.trim()}{" "}
             or call {form.phone.trim()} within {site.responseTime}.
+          </p>
+          <p>
+            Your details are ready to send in WhatsApp. If it didn’t open,{" "}
+            <a href={whatsappRequest(form)} target="_blank" rel="noopener noreferrer">
+              send them on WhatsApp
+            </a>
+            .
           </p>
           <button type="button" className="btn btn--secondary" onClick={reset}>
             Send another request
