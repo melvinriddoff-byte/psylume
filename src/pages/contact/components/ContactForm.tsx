@@ -32,6 +32,19 @@ function validate(f: FormState): Errors {
   return e;
 }
 
+/** The filled-in form as a WhatsApp chat to the Psylume number, ready to send. */
+function whatsappMessage(f: FormState): string {
+  const text = [
+    "Hi Psylume, I have a message for you.",
+    "",
+    `Name: ${f.name.trim()}`,
+    `Email: ${f.email.trim()}`,
+    `About: ${f.topic}`,
+    `Message: ${f.message.trim()}`,
+  ].join("\n");
+  return `${site.whatsapp.url}?text=${encodeURIComponent(text)}`;
+}
+
 /** The contact form, its validation and the sent confirmation. */
 export default function ContactForm() {
   const [form, setForm] = useState<FormState>(initial);
@@ -57,6 +70,10 @@ export default function ContactForm() {
       document.getElementById(`m-${firstInvalid}`)?.focus();
       return;
     }
+
+    // Open WhatsApp with the details straight away: browsers only allow a new tab
+    // during the click itself, not after waiting for the request below.
+    window.open(whatsappMessage(form), "_blank", "noopener,noreferrer");
 
     setStatus("sending");
     setOffline(false);
@@ -89,6 +106,13 @@ export default function ContactForm() {
           <p>
             Thank you, {form.name.trim().split(" ")[0]}. We will reply to {form.email.trim()}{" "}
             within {site.responseTime}.
+          </p>
+          <p>
+            Your message is ready to send in WhatsApp. If it didn’t open,{" "}
+            <a href={whatsappMessage(form)} target="_blank" rel="noopener noreferrer">
+              send it on WhatsApp
+            </a>
+            .
           </p>
           <button type="button" className="btn btn--secondary" onClick={reset}>
             Send another message
