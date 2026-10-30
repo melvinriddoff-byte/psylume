@@ -18,18 +18,14 @@ export default function TherapistsPage() {
     <>
       <PageIntro
         title="Find a therapist who fits"
-        lead={
-          <>
-            Read a little about each therapist, then book a session. Not sure? Connect with us to
-            find right therapist.{" "}
-            <a href={site.whatsapp.bookingUrl} className="text-link" target="_blank" rel="noopener noreferrer">
-              Help me find a therapist
-              <span className="sr-only"> on WhatsApp</span>
-              <WhatsApp aria-hidden="true" size={18} />
-            </a>
-          </>
-        }
-      />
+        lead="Read a little about each therapist, then book a session. Not sure? Connect with us to find right therapist."
+      >
+        <a href={site.whatsapp.bookingUrl} className="text-link" target="_blank" rel="noopener noreferrer">
+          <WhatsApp aria-hidden="true" size={18} />
+          Help me find a therapist
+          <span className="sr-only"> on WhatsApp</span>
+        </a>
+      </PageIntro>
 
       <section className="section section--tight" aria-label="Therapists">
         <div className="container">

@@ -3,7 +3,7 @@ import "./PageIntro.css";
 
 interface PageIntroProps {
   title: string;
-  lead: ReactNode;
+  lead: string;
   children?: ReactNode;
 }
 
