@@ -106,9 +106,7 @@
   display: none;
 }
 
+/* Plain text like "Online", in the navy used for button text */
 .t-card__fee {
-  padding: 0.125rem 0.625rem;
-  border-radius: var(--r-pill);
-  background: var(--c07-navy);
-  color: var(--c05-off-white);
+  color: var(--c07-navy);
 }
