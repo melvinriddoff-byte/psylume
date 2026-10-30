@@ -32,19 +32,10 @@
   }
 }
 
-/* Body fills the card's full height so the Book button can sit at the bottom,
-   lining up across cards in the same row */
 .t-card__body {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  align-self: stretch;
+  display: grid;
   gap: 0.875rem;
-  height: 100%;
-}
-
-.t-card__body > .btn {
-  margin-top: auto;
+  justify-items: start;
 }
 
 .t-card__name {
