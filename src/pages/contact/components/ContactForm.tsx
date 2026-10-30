@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { Link } from "react-router-dom";
 import { Check } from "lucide-react";
 import Field from "../../../components/ui/Field";
 import { site } from "../../../data/site";
@@ -9,9 +10,10 @@ interface FormState {
   email: string;
   topic: string;
   message: string;
+  consent: boolean;
 }
 
-type Errors = Partial<Record<keyof FormState, string>>;
+type Errors = Partial<Record<"name" | "email" | "message" | "consent", string>>;
 type Status = "idle" | "sending" | "sent" | "error";
 
 const topics = [
@@ -21,7 +23,7 @@ const topics = [
   "Working with Psylume",
 ] as const;
 
-const initial: FormState = { name: "", email: "", topic: topics[0], message: "" };
+const initial: FormState = { name: "", email: "", topic: topics[0], message: "", consent: false };
 
 function validate(f: FormState): Errors {
   const e: Errors = {};
@@ -29,6 +31,7 @@ function validate(f: FormState): Errors {
   if (!f.email.trim()) e.email = "Enter your email address.";
   else if (!EMAIL_PATTERN.test(f.email.trim())) e.email = "Enter an email address like name@example.com.";
   if (!f.message.trim()) e.message = "Write a short message so we know how to help.";
+  if (!f.consent) e.consent = "Please agree so we can reply to your message.";
   return e;
 }
 
@@ -65,7 +68,7 @@ export default function ContactForm() {
     const found = validate(form);
     setErrors(found);
 
-    const firstInvalid = (["name", "email", "message"] as const).find((k) => found[k]);
+    const firstInvalid = (["name", "email", "message", "consent"] as const).find((k) => found[k]);
     if (firstInvalid) {
       document.getElementById(`m-${firstInvalid}`)?.focus();
       return;
@@ -120,6 +123,10 @@ export default function ContactForm() {
         </div>
       ) : (
         <form onSubmit={onSubmit} noValidate aria-describedby={status === "error" ? "contact-error" : undefined}>
+          <div className="form-notice">
+            <p>We use your details only to reply to your message on WhatsApp or by email.</p>
+          </div>
+
           <div className="form-grid">
             <Field id="m-name" label="Full name" required error={errors.name}>
               {(aria) => (
@@ -169,6 +176,28 @@ export default function ContactForm() {
             )}
           </Field>
 
+          <div className="field" data-invalid={errors.consent ? "true" : undefined}>
+            <label className="check" htmlFor="m-consent">
+              <input
+                id="m-consent"
+                type="checkbox"
+                checked={form.consent}
+                aria-invalid={errors.consent ? true : undefined}
+                aria-describedby={errors.consent ? "m-consent-error" : undefined}
+                onChange={(e) => set("consent", e.target.checked)}
+              />
+              <span>
+                I agree to Psylume using these details to reply to me, as described in the{" "}
+                <Link to="/privacy">Privacy policy</Link>.
+              </span>
+            </label>
+            {errors.consent ? (
+              <p className="field__error" id="m-consent-error">
+                {errors.consent}
+              </p>
+            ) : null}
+          </div>
+
           {status === "error" ? (
             <p className="form-error" id="contact-error" role="alert">
               {offline
@@ -179,9 +208,12 @@ export default function ContactForm() {
             </p>
           ) : null}
 
-          <button type="submit" className="btn btn--primary" disabled={status === "sending"}>
+          <button type="submit" className="btn btn--primary" disabled={!form.consent || status === "sending"}>
             {status === "sending" ? "Sending…" : "Send message"}
           </button>
+          {!form.consent ? (
+            <p className="fine-print">Tick the box above to send your message.</p>
+          ) : null}
         </form>
       )}
     </div>

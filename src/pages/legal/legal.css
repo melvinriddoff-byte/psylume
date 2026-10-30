@@ -1,0 +1,20 @@
+/* Privacy policy and other legal text */
+
+.legal {
+  display: grid;
+  gap: 1rem;
+  max-width: 44rem;
+  margin-inline: max(var(--gutter), calc((100% - var(--container)) / 2));
+}
+
+.legal h2 {
+  margin-top: 1.25rem;
+  font-size: var(--fs-h4);
+}
+
+.legal ul {
+  display: grid;
+  gap: 0.5rem;
+  padding-left: 1.25rem;
+  list-style: disc;
+}

@@ -25,7 +25,19 @@ export const site = {
   instagram: { handle: "@psylume.in" as string | null, url: "https://www.instagram.com/psylume.in" as string | null }, // TODO: confirm account
   linkedin: { url: "https://www.linkedin.com/company/psylume/home/" as string | null },
   facebook: { url: "https://www.facebook.com/profile.php?id=61594634024156" as string | null },
+  /**
+   * Person who answers privacy questions and complaints (DPDP Act grievance contact).
+   * TODO: add the name of the person at Psylume. While it is null the site says "our Grievance Officer".
+   */
+  grievance: { name: null as string | null, email: "official@psylume.co.in" },
+  /** Date the Privacy Policy was last changed, shown on the page. */
+  privacyUpdated: "30 October 2026",
 } as const;
+
+/** Name and email of the grievance contact, ready to show in a sentence. */
+export const grievanceContact = site.grievance.name
+  ? `${site.grievance.name}, Grievance Officer`
+  : "our Grievance Officer";
 
 /** Header label, footer label and path for each page. */
 export const navigation = [

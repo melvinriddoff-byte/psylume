@@ -1,5 +1,7 @@
 # Psylume website
 
+> **Start with [HANDOVER.md](HANDOVER.md)** for the current pages, where to edit content, privacy and accounts. Licences are in [LICENSES.md](LICENSES.md). Parts of this README date from the start of the project.
+
 React + TypeScript (Vite) website built from the **Psylume Brand Identity 2026** book.
 
 Pages: **Home**, **About us**, **Therapists**, **Blogs** (list + article pages), **Contact**, **Consultation** and a **404** page, plus the shared **Header** and **Footer**. The **Team** page still exists in `src/pages/team/` but is hidden (no route or menu link); see the comments in `src/app/App.tsx` and `src/data/site.ts` to bring it back.

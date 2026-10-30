@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Facebook, Instagram, Mail, MapPin, Phone } from "lucide-react";
-import { navigation, site } from "../../data/site";
+import { grievanceContact, navigation, site } from "../../data/site";
 import WhatsApp from "../icons/WhatsAppIcon";
 import lockup from "../../assets/logos/psylume-logo-lockup-footer.webp";
 import markWhite from "../../assets/logos/psylume-logo-mark-white.webp";
@@ -72,6 +72,10 @@ export default function Footer() {
 
       <div className="container site-footer__base">
         <p>© {new Date().getFullYear()} Psylume. All rights reserved.</p>
+        <p>
+          <Link to="/privacy">Privacy policy</Link> · Privacy questions or complaints:{" "}
+          {grievanceContact}, <a href={`mailto:${site.grievance.email}`}>{site.grievance.email}</a>
+        </p>
         <p>{site.tagline}</p>
       </div>
 

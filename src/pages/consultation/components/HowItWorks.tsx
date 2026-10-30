@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 const steps = [
   {
     title: "Connect With Us",
@@ -28,7 +30,9 @@ export default function HowItWorks() {
           </li>
         ))}
       </ol>
-      <p className="fine-print">We only use your details to arrange your consultation.</p>
+      <p className="fine-print">
+        Read how we handle your details in our <Link to="/privacy">Privacy policy</Link>.
+      </p>
     </aside>
   );
 }

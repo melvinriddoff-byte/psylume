@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { Check } from "lucide-react";
 import Field from "../../../components/ui/Field";
 import { concerns, site } from "../../../data/site";
@@ -147,6 +147,11 @@ export default function ConsultationForm() {
         </div>
       ) : (
         <form onSubmit={onSubmit} noValidate aria-describedby={status === "error" ? "form-error" : undefined}>
+          <div className="form-notice" id="c-notice">
+            <p>We use your details only to arrange your consultation on WhatsApp.</p>
+            <p>Booking for someone under 18? A parent or guardian must make the booking.</p>
+          </div>
+
           <div className="form-grid">
             <Field id="c-therapist" label="Therapist">
               {(aria) => (
@@ -240,7 +245,7 @@ export default function ConsultationForm() {
           <Field
             id="c-message"
             label="Anything you’d like us to know"
-            hint="Only share what you are comfortable with. You can tell your therapist the rest."
+            hint="Please don’t share a detailed history here. A line or two is enough; your therapist will go through the rest with you."
           >
             {(aria) => (
               <textarea
@@ -262,7 +267,10 @@ export default function ConsultationForm() {
                 aria-describedby={errors.consent ? "c-consent-error" : undefined}
                 onChange={(e) => set("consent", e.target.checked)}
               />
-              <span>I agree that Psylume may contact me about this request.</span>
+              <span>
+                I agree to Psylume using these details to arrange my consultation, as described in
+                the <Link to="/privacy">Privacy policy</Link>.
+              </span>
             </label>
             {errors.consent ? (
               <p className="field__error" id="c-consent-error">
@@ -281,9 +289,12 @@ export default function ConsultationForm() {
             </p>
           ) : null}
 
-          <button type="submit" className="btn btn--primary" disabled={status === "sending"}>
+          <button type="submit" className="btn btn--primary" disabled={!form.consent || status === "sending"}>
             {status === "sending" ? "Sending…" : "Send request"}
           </button>
+          {!form.consent ? (
+            <p className="fine-print">Tick the box above to send your request.</p>
+          ) : null}
         </form>
       )}
     </div>

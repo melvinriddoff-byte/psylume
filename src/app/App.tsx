@@ -10,6 +10,7 @@ import AboutPage from "../pages/about/AboutPage";
 import TherapistsPage from "../pages/therapists/TherapistsPage";
 import ContactPage from "../pages/contact/ContactPage";
 import ConsultationPage from "../pages/consultation/ConsultationPage";
+import PrivacyPage from "../pages/legal/PrivacyPage";
 import NotFoundPage from "../pages/not-found/NotFoundPage";
 
 export default function App() {
@@ -35,6 +36,7 @@ export default function App() {
             {/* Blogs hidden for now (src/pages/blogs). Restore: import BlogsPage and BlogPostPage, then add
                 <Route path="/blogs" element={<BlogsPage />} /> and <Route path="/blogs/:slug" element={<BlogPostPage />} /> */}
             <Route path="/contact" element={<ContactPage />} />
+            <Route path="/privacy" element={<PrivacyPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </ErrorBoundary>
