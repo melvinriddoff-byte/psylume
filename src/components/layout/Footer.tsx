@@ -25,7 +25,7 @@ export default function Footer() {
               </li>
             ) : null}
             <li>
-              <a href={site.whatsapp.url} rel="noopener noreferrer" target="_blank" aria-label="WhatsApp">
+              <a href={site.whatsapp.bookingUrl} rel="noopener noreferrer" target="_blank" aria-label="WhatsApp">
                 <WhatsApp aria-hidden="true" size={20} />
               </a>
             </li>

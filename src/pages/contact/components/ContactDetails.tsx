@@ -28,7 +28,7 @@ export default function ContactDetails() {
           <WhatsApp aria-hidden="true" size={22} />
           <div>
             <p className="details__label">WhatsApp</p>
-            <a href={site.whatsapp.url} target="_blank" rel="noopener noreferrer">
+            <a href={site.whatsapp.bookingUrl} target="_blank" rel="noopener noreferrer">
               {site.whatsapp.display}
               <span className="sr-only"> (opens WhatsApp)</span>
             </a>
