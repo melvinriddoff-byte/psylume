@@ -17,3 +17,23 @@
   font-size: var(--fs-small);
   color: var(--ink-soft);
 }
+
+/* "Help me find a therapist" link under the intro */
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  font-weight: 700;
+  color: var(--c07-navy);
+  text-decoration: underline;
+  text-decoration-color: var(--c01-coral);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+
+@media (hover: hover) {
+  .text-link:hover {
+    color: var(--c03-indigo);
+  }
+}

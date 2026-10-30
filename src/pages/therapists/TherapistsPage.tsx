@@ -1,7 +1,9 @@
 import PageIntro from "../../components/sections/PageIntro";
 import TherapistCard from "../../components/sections/TherapistCard";
 import ConsultationCta from "../../components/sections/ConsultationCta";
+import WhatsApp from "../../components/icons/WhatsAppIcon";
 import usePageMeta from "../../hooks/usePageMeta";
+import { site } from "../../data/site";
 import { therapists } from "../../data/therapists";
 import NoResults from "./components/NoResults";
 import "./therapists.css";
@@ -17,7 +19,13 @@ export default function TherapistsPage() {
       <PageIntro
         title="Find a therapist who fits"
         lead="Read a little about each therapist, then book a session. Not sure? Connect with us to find right therapist."
-      />
+      >
+        <a href={site.whatsapp.bookingUrl} className="text-link" target="_blank" rel="noopener noreferrer">
+          <WhatsApp aria-hidden="true" size={18} />
+          Help me find a therapist
+          <span className="sr-only"> on WhatsApp</span>
+        </a>
+      </PageIntro>
 
       <section className="section section--tight" aria-label="Therapists">
         <div className="container">

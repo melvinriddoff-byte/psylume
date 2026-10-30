@@ -35,6 +35,7 @@ export default function TherapistCard({ therapist: t }: { therapist: Therapist }
             <Video aria-hidden="true" size={16} />
             Online
           </span>
+          <span className="t-card__fee">₹{t.fee.toLocaleString("en-IN")}</span>
         </p>
 
         <button

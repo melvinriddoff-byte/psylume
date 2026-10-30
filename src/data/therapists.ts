@@ -28,6 +28,8 @@ export interface Therapist {
   concerns: ConcernId[];
   modes: Mode[];
   languages: string[];
+  /** Session fee in rupees. */
+  fee: number;
   tone: Tone;
 }
 
@@ -61,6 +63,7 @@ export const therapists: Therapist[] = [
     ],
     concerns: ["anxiety", "burnout"],
     modes: ["online"],
+    fee: 1200,
     languages: ["English", "Malayalam"],
     tone: "coral",
   },
@@ -89,6 +92,7 @@ export const therapists: Therapist[] = [
     ],
     concerns: ["mood", "self-worth"],
     modes: ["online"],
+    fee: 1200,
     languages: ["English", "Malayalam", "Hindi"],
     tone: "indigo",
   },
