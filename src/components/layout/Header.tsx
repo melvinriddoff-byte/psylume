@@ -66,7 +66,7 @@ export default function Header() {
         </button>
 
         <nav id="primary-nav" className="primary-nav" data-open={open} aria-label="Main">
-          <ul>
+          <ul style={{ "--n": navigation.length } as CSSProperties}>
             {navigation.map((item, i) => (
               <li key={item.to} style={{ "--i": i } as CSSProperties}>
                 <NavLink

@@ -62,10 +62,11 @@
   transform: translateY(-14px);
   transform-origin: top center;
   pointer-events: none;
+  /* Closing mirrors opening: the links leave first (last link first), then the panel glides up */
   transition:
-    opacity 0.28s ease,
-    transform 0.4s var(--ease-menu),
-    visibility 0s linear 0.4s;
+    opacity 0.32s ease var(--close-delay),
+    transform 0.5s var(--ease-menu) var(--close-delay),
+    visibility 0s linear calc(var(--close-delay) + 0.5s);
 }
 
 .primary-nav[data-open="true"] {
@@ -79,13 +80,14 @@
     visibility 0s;
 }
 
-/* Links drift in one after another */
+/* Links drift in one after another, and out again in reverse order */
 .primary-nav li {
   opacity: 0;
   transform: translateY(10px);
   transition:
-    opacity 0.2s ease,
-    transform 0.2s ease;
+    opacity 0.3s ease,
+    transform 0.4s var(--ease-menu);
+  transition-delay: calc((var(--n, 1) - 1 - var(--i, 0)) * 0.035s);
 }
 
 .primary-nav[data-open="true"] li {
@@ -99,6 +101,8 @@
 
 .site-header {
   --ease-menu: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Panel waits for the links to start leaving before it closes */
+  --close-delay: 0.14s;
 }
 
 /* Burger and close icons cross-fade with a quarter turn */
