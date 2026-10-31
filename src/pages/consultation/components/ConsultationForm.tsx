@@ -147,11 +147,6 @@ export default function ConsultationForm() {
         </div>
       ) : (
         <form onSubmit={onSubmit} noValidate aria-describedby={status === "error" ? "form-error" : undefined}>
-          <div className="form-notice" id="c-notice">
-            <p>We use your details only to arrange your consultation on WhatsApp.</p>
-            <p>Booking for someone under 18? A parent or guardian must make the booking.</p>
-          </div>
-
           <div className="form-grid">
             <Field id="c-therapist" label="Therapist">
               {(aria) => (

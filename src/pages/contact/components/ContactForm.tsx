@@ -123,10 +123,6 @@ export default function ContactForm() {
         </div>
       ) : (
         <form onSubmit={onSubmit} noValidate aria-describedby={status === "error" ? "contact-error" : undefined}>
-          <div className="form-notice">
-            <p>We use your details only to reply to your message on WhatsApp or by email.</p>
-          </div>
-
           <div className="form-grid">
             <Field id="m-name" label="Full name" required error={errors.name}>
               {(aria) => (
