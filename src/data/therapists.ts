@@ -96,6 +96,35 @@ export const therapists: Therapist[] = [
     languages: ["English", "Malayalam", "Hindi"],
     tone: "indigo",
   },
+  {
+    id: "jinshana",
+    name: "Jinshana P. A.",
+    initials: "J",
+    // photo: add a portrait here later; the initials show until then.
+    role: "Psychologist | Psychotherapist | CBT Practitioner | Personality Disorder",
+    summary:
+      "Jinshana P. A. is a Psychologist and Psychotherapist with a Master’s degree in Psychology and professional experience since 2022, working across hospitals, clinics, organisations, colleges and schools. She follows an integrative, client-centred approach, primarily incorporating Cognitive Behavioural Therapy (CBT) and Person-Centred Therapy.",
+    approach: [
+      "Her areas of special interest include personality-related difficulties, emotional dysregulation, sexual and intimacy-related concerns, couple and relationship therapy. She also works with anxiety, depression, mood difficulties, OCD, OCPD, panic attacks, stress, burnout, trauma-related concerns, pregnancy and postpartum challenges, parenting issues, attachment difficulties and self-esteem concerns.",
+      "Her therapeutic interventions include CBT, Person-Centred Therapy, DBT-informed skills, ACT-based techniques, Solution-Focused Brief Therapy, psychoeducation and mindfulness-based strategies.",
+      "She believes in creating a safe, empathetic and non-judgmental space where individuals feel heard and understood, helping them develop emotional resilience, healthier coping strategies and meaningful personal growth.",
+    ],
+    expertise: [
+      "Personality Difficulties",
+      "Emotional Dysregulation",
+      "Intimacy Concerns",
+      "Couple & Relationship Therapy",
+      "Anxiety",
+      "Depression",
+      "OCD & OCPD",
+      "Postpartum Challenges",
+    ],
+    concerns: ["relationships", "mood"],
+    modes: ["online"],
+    fee: 1200,
+    languages: ["English", "Malayalam", "Hindi"],
+    tone: "mauve",
+  },
 ];
 
 export function findTherapist(id: string | null): Therapist | undefined {
