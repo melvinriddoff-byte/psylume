@@ -1,60 +1,31 @@
-import { useLayoutEffect, useRef, type RefObject } from "react";
+import { useEffect, useRef } from "react";
+import { useLocation } from "react-router-dom";
 import PageIntro from "../../components/sections/PageIntro";
 import TherapistCard from "../../components/sections/TherapistCard";
 import ConsultationCta from "../../components/sections/ConsultationCta";
 import WhatsApp from "../../components/icons/WhatsAppIcon";
 import usePageMeta from "../../hooks/usePageMeta";
+import useAlignedCardFooters from "../../hooks/useAlignedCardFooters";
 import { site } from "../../data/site";
 import { therapists } from "../../data/therapists";
 import NoResults from "./components/NoResults";
 import "./therapists.css";
 
-/**
- * Lines up the "More details" toggles (and so the closed cards' "Book with …"
- * buttons) across each visual row by giving shorter cards extra space above the
- * toggle. Cards keep their own height, so opening "More details" grows only that
- * card, and its details sit between the toggle and its button.
- */
-function useAlignedCardFooters(ref: RefObject<HTMLUListElement | null>) {
-  useLayoutEffect(() => {
-    const grid = ref.current;
-    if (!grid) return;
-
-    const align = () => {
-      const items = Array.from(grid.querySelectorAll<HTMLElement>(":scope > .t-card"))
-        .map((card) => ({ card, btn: card.querySelector<HTMLElement>(".t-card__toggle") }))
-        .filter((x): x is { card: HTMLElement; btn: HTMLElement } => x.btn !== null);
-
-      items.forEach(({ btn }) => (btn.style.marginTop = ""));
-
-      const rows = new Map<number, { btn: HTMLElement; bottom: number }[]>();
-      for (const { card, btn } of items) {
-        const cardTop = card.getBoundingClientRect().top;
-        const key = Math.round(cardTop + window.scrollY);
-        const row = rows.get(key) ?? [];
-        row.push({ btn, bottom: btn.getBoundingClientRect().bottom - cardTop });
-        rows.set(key, row);
-      }
-
-      for (const row of rows.values()) {
-        const max = Math.max(...row.map((r) => r.bottom));
-        row.forEach(({ btn, bottom }) => {
-          if (max > bottom) btn.style.marginTop = `${max - bottom}px`;
-        });
-      }
-    };
-
-    align();
-    const observer = new ResizeObserver(align);
-    observer.observe(grid);
-    document.fonts?.ready.then(align);
-    return () => observer.disconnect();
-  }, [ref]);
-}
-
 export default function TherapistsPage() {
   const gridRef = useRef<HTMLUListElement>(null);
   useAlignedCardFooters(gridRef);
+
+  // Arriving from a home page "More details" link (#therapist-<id>): open that card and bring it into view.
+  const { hash } = useLocation();
+  const openId = hash.startsWith("#therapist-") ? hash.slice("#therapist-".length) : null;
+  useEffect(() => {
+    if (!openId) return;
+    const card = document.getElementById(`therapist-${openId}`);
+    if (!card) return;
+    // scroll-margin-top on the card keeps it clear of the sticky header
+    const frame = requestAnimationFrame(() => card.scrollIntoView({ block: "start", behavior: "instant" }));
+    return () => cancelAnimationFrame(frame);
+  }, [openId]);
 
   usePageMeta({
     title: "Find a therapist",
@@ -79,7 +50,7 @@ export default function TherapistsPage() {
           {therapists.length > 0 ? (
             <ul ref={gridRef} className="therapist-grid therapist-grid--compact">
               {therapists.map((t) => (
-                <TherapistCard key={t.id} therapist={t} />
+                <TherapistCard key={t.id} therapist={t} defaultOpen={openId === t.id} />
               ))}
             </ul>
           ) : (

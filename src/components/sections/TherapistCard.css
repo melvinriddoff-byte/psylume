@@ -110,3 +110,55 @@
 .t-card__fee {
   color: var(--c07-navy);
 }
+
+/* Compact therapist cards: three to a row on desktop (Therapists page and home page) */
+.therapist-grid--compact {
+  gap: 1.25rem;
+  /* Each card is only as tall as its own content, so opening one leaves the rest alone */
+  align-items: start;
+}
+
+@media (min-width: 1100px) {
+  .therapist-grid--compact {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.therapist-grid--compact .t-card {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  padding: 1.25rem;
+}
+
+.therapist-grid--compact .t-card .portrait {
+  max-width: 110px;
+}
+
+.therapist-grid--compact .t-card__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+/* useAlignedCardFooters adds a top margin to each "More details" toggle so the toggles
+   and booking buttons line up across a row; opened details push only their own button down. */
+
+/* Cards in view of a link like /therapists#therapist-najih land below the sticky header */
+.therapist-grid--compact .t-card {
+  scroll-margin-top: calc(var(--header-h) + 1.5rem);
+}
+
+.therapist-grid--compact .t-card__name {
+  font-size: 1.375rem;
+}
+
+.therapist-grid--compact .t-card__role,
+.therapist-grid--compact .t-card .mode-list {
+  font-size: var(--fs-small);
+}
+
+.therapist-grid--compact .tag-list li {
+  padding: 0.1875rem 0.625rem;
+  font-size: 0.8125rem;
+}
