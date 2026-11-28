@@ -1,6 +1,7 @@
 import type { ConcernId } from "./site";
 import jazbiyaPhoto from "../images/jez.webp";
 import najihPhoto from "../images/najih.webp";
+import jinshanaPhoto from "../images/jinshana.webp";
 
 /**
  * PLACEHOLDER CONTENT.
@@ -100,7 +101,7 @@ export const therapists: Therapist[] = [
     id: "jinshana",
     name: "Jinshana P. A.",
     initials: "J",
-    // photo: add a portrait here later; the initials show until then.
+    photo: jinshanaPhoto,
     role: "Consultant Psychologist",
     summary:
       "Jinshana P. A. is a Psychologist and Psychotherapist with a Master’s degree in Psychology and professional experience since 2022, working across hospitals, clinics, organisations, colleges and schools. She follows an integrative, client-centred approach, primarily incorporating Cognitive Behavioural Therapy (CBT) and Person-Centred Therapy.",
