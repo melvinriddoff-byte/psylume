@@ -30,7 +30,7 @@ export default function TherapistsPage() {
       <section className="section section--tight" aria-label="Therapists">
         <div className="container">
           {therapists.length > 0 ? (
-            <ul className="therapist-grid">
+            <ul className="therapist-grid therapist-grid--compact">
               {therapists.map((t) => (
                 <TherapistCard key={t.id} therapist={t} />
               ))}
