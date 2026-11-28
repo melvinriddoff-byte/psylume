@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef, type RefObject } from "react";
 import PageIntro from "../../components/sections/PageIntro";
 import TherapistCard from "../../components/sections/TherapistCard";
 import ConsultationCta from "../../components/sections/ConsultationCta";
@@ -8,7 +9,52 @@ import { therapists } from "../../data/therapists";
 import NoResults from "./components/NoResults";
 import "./therapists.css";
 
+/**
+ * Lines up the "Book with …" buttons across each visual row of cards by giving
+ * shorter cards extra space above the button. Cards keep their own height, so
+ * opening "More details" grows only that card (its details sit below the button).
+ */
+function useAlignedBookButtons(ref: RefObject<HTMLUListElement | null>) {
+  useLayoutEffect(() => {
+    const grid = ref.current;
+    if (!grid) return;
+
+    const align = () => {
+      const items = Array.from(grid.querySelectorAll<HTMLElement>(":scope > .t-card"))
+        .map((card) => ({ card, btn: card.querySelector<HTMLElement>(".t-card__body > .btn") }))
+        .filter((x): x is { card: HTMLElement; btn: HTMLElement } => x.btn !== null);
+
+      items.forEach(({ btn }) => (btn.style.marginTop = ""));
+
+      const rows = new Map<number, { btn: HTMLElement; bottom: number }[]>();
+      for (const { card, btn } of items) {
+        const cardTop = card.getBoundingClientRect().top;
+        const key = Math.round(cardTop + window.scrollY);
+        const row = rows.get(key) ?? [];
+        row.push({ btn, bottom: btn.getBoundingClientRect().bottom - cardTop });
+        rows.set(key, row);
+      }
+
+      for (const row of rows.values()) {
+        const max = Math.max(...row.map((r) => r.bottom));
+        row.forEach(({ btn, bottom }) => {
+          if (max > bottom) btn.style.marginTop = `${max - bottom}px`;
+        });
+      }
+    };
+
+    align();
+    const observer = new ResizeObserver(align);
+    observer.observe(grid);
+    document.fonts?.ready.then(align);
+    return () => observer.disconnect();
+  }, [ref]);
+}
+
 export default function TherapistsPage() {
+  const gridRef = useRef<HTMLUListElement>(null);
+  useAlignedBookButtons(gridRef);
+
   usePageMeta({
     title: "Find a therapist",
     description: "Meet the Psylume therapists, read a little about how they work, then book a session online.",
@@ -30,7 +76,7 @@ export default function TherapistsPage() {
       <section className="section section--tight" aria-label="Therapists">
         <div className="container">
           {therapists.length > 0 ? (
-            <ul className="therapist-grid therapist-grid--compact">
+            <ul ref={gridRef} className="therapist-grid therapist-grid--compact">
               {therapists.map((t) => (
                 <TherapistCard key={t.id} therapist={t} />
               ))}

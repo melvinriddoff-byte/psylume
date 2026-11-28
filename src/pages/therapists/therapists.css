@@ -40,8 +40,8 @@
 /* Compact therapist cards: this page only (the home page keeps the larger cards) */
 .therapist-grid--compact {
   gap: 1.25rem;
-  /* Cards in a row share one height */
-  align-items: stretch;
+  /* Each card is only as tall as its own content, so opening one leaves the rest alone */
+  align-items: start;
 }
 
 @media (min-width: 1100px) {
@@ -52,8 +52,6 @@
 
 .therapist-grid--compact .t-card {
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto 1fr;
-  height: 100%;
   gap: 1rem;
   padding: 1.25rem;
 }
@@ -67,12 +65,12 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 0.75rem;
-  height: 100%;
 }
 
-/* Keep the booking button on the bottom line of every card, open or closed */
-.therapist-grid--compact .t-card__body > .btn {
-  margin-top: auto;
+/* Details open below the booking button, so the button never moves.
+   TherapistsPage adds a top margin to each button so they line up across a row. */
+.therapist-grid--compact .t-card__more {
+  order: 1;
 }
 
 .therapist-grid--compact .t-card__name {
