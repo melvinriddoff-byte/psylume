@@ -112,7 +112,7 @@ export const therapists: Therapist[] = [
     ],
     expertise: [
       "Personality Difficulties",
-      "Emotional Dysregulation",
+      "Pornography Addiction",
       "Intimacy Concerns",
       "Couple & Relationship Therapy",
       "Anxiety",
