@@ -67,11 +67,8 @@
   gap: 0.75rem;
 }
 
-/* Details open below the booking button, so the button never moves.
-   TherapistsPage adds a top margin to each button so they line up across a row. */
-.therapist-grid--compact .t-card__more {
-  order: 1;
-}
+/* TherapistsPage adds a top margin to each "More details" toggle so the toggles
+   and booking buttons line up across a row; opened details push only their own button down. */
 
 .therapist-grid--compact .t-card__name {
   font-size: 1.375rem;

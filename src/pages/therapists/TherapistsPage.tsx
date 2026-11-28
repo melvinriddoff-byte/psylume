@@ -10,18 +10,19 @@ import NoResults from "./components/NoResults";
 import "./therapists.css";
 
 /**
- * Lines up the "Book with …" buttons across each visual row of cards by giving
- * shorter cards extra space above the button. Cards keep their own height, so
- * opening "More details" grows only that card (its details sit below the button).
+ * Lines up the "More details" toggles (and so the closed cards' "Book with …"
+ * buttons) across each visual row by giving shorter cards extra space above the
+ * toggle. Cards keep their own height, so opening "More details" grows only that
+ * card, and its details sit between the toggle and its button.
  */
-function useAlignedBookButtons(ref: RefObject<HTMLUListElement | null>) {
+function useAlignedCardFooters(ref: RefObject<HTMLUListElement | null>) {
   useLayoutEffect(() => {
     const grid = ref.current;
     if (!grid) return;
 
     const align = () => {
       const items = Array.from(grid.querySelectorAll<HTMLElement>(":scope > .t-card"))
-        .map((card) => ({ card, btn: card.querySelector<HTMLElement>(".t-card__body > .btn") }))
+        .map((card) => ({ card, btn: card.querySelector<HTMLElement>(".t-card__toggle") }))
         .filter((x): x is { card: HTMLElement; btn: HTMLElement } => x.btn !== null);
 
       items.forEach(({ btn }) => (btn.style.marginTop = ""));
@@ -53,7 +54,7 @@ function useAlignedBookButtons(ref: RefObject<HTMLUListElement | null>) {
 
 export default function TherapistsPage() {
   const gridRef = useRef<HTMLUListElement>(null);
-  useAlignedBookButtons(gridRef);
+  useAlignedCardFooters(gridRef);
 
   usePageMeta({
     title: "Find a therapist",
